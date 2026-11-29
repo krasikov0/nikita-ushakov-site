@@ -403,7 +403,7 @@ body{font-weight:400;font-size:15px;letter-spacing:0}
 .mono__mark{display:none}
 .mono span,.is-scrolled .mono span{opacity:1;height:auto;font-size:15px;font-weight:800;letter-spacing:-.02em;padding-left:0;color:#fff}
 .slide img{filter:grayscale(1) contrast(1.05)}
-.team-line{max-width:36em;margin:clamp(48px,5vw,72px) auto 0;text-align:center;font-size:15px;color:var(--fg-2)}
+.team-line{max-width:20em;margin:clamp(80px,9vw,140px) auto 0;padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--line);text-align:center;font-weight:700;font-size:clamp(26px,3.7vw,58px);line-height:1.1;letter-spacing:-.04em;color:var(--fg)}
 .grid--side .work__meta{margin-left:0}
 @media (max-width:767px){
   .hero__copy{grid-template-columns:1fr;grid-template-rows:1fr auto auto 1fr;padding:96px var(--g) 80px;text-align:left}
