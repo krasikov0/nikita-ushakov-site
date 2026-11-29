@@ -1,15 +1,13 @@
-/* ============ Шрифты: Forum (заголовки, как «VENUS» в референсе) + Jost (текст, геометрический гротеск) ============ */
-@font-face{font-family:"Forum";font-weight:400;font-display:swap;src:url(../fonts/forum-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Forum";font-weight:400;font-display:swap;src:url(../fonts/forum-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Jost";font-weight:300 500;font-display:swap;src:url(../fonts/jost-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491}
-@font-face{font-family:"Jost";font-weight:300 500;font-display:swap;src:url(../fonts/jost-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2116,U+2190-2197,U+20BD}
+/* ============ Шрифт: Onest — современный геометрический гротеск (как в референсе GAZU) ============ */
+@font-face{font-family:"Onest";font-weight:300 800;font-display:swap;src:url(../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"Onest";font-weight:300 800;font-display:swap;src:url(../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-2197,U+20BD}
 
 /* ============ Токены ============ */
 :root{
   --bg:#0b0b0b; --bg-2:#141414; --fg:#ebe6dd;
   --fg-2:rgba(235,230,221,.72); --fg-3:rgba(235,230,221,.5); --line:rgba(235,230,221,.16);
-  --serif:"Forum","Times New Roman",serif;
-  --sans:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --serif:"Onest","Helvetica Neue",Arial,sans-serif;
+  --sans:"Onest","Helvetica Neue",Arial,system-ui,sans-serif;
   --g:clamp(20px,4vw,64px);
   --ease:cubic-bezier(.25,.7,.25,1);
   /* бумажный рельеф внутри букв (реф с фактурой) */
@@ -352,6 +350,36 @@ svg{width:18px;height:18px}
   .panel__card{max-height:88svh;overflow-y:auto;border-width:1px 0 0;transform:translateY(40px)}
   .sticky-cta{position:fixed;left:var(--g);right:var(--g);bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;justify-content:center;height:46px;background:rgba(235,230,221,.92);color:var(--bg);font:400 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
   .show-cta .sticky-cta{opacity:1;transform:none;pointer-events:auto}
+}
+
+/* ============ Современная типографика (симбиоз: палитра VENUS + шрифт GAZU) ============ */
+body{font-weight:400;font-size:15px;letter-spacing:0}
+.kicker,.hero__kicker,.form__or,.send__label,.crew__note{font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.title{font-weight:700;font-size:clamp(30px,3.6vw,54px);line-height:1;letter-spacing:-.035em;text-transform:uppercase;padding-left:0;margin-top:16px}
+.hero__title{--ls:-.04em;font-weight:800;font-size:clamp(46px,9.4vw,156px);line-height:.88;letter-spacing:-.04em;padding-left:0;text-transform:uppercase}
+.fx .hero__copy>.hero__title{animation:titles2 2.2s cubic-bezier(.16,.8,.24,1) both}
+@keyframes titles2{from{opacity:.01;letter-spacing:.03em;filter:blur(6px)}35%{opacity:1}to{opacity:1;letter-spacing:-.04em;filter:none}}
+.hero__text{font-size:15px;line-height:1.7;color:var(--fg-2)}
+.reel__title{font-weight:800;font-size:clamp(34px,5vw,76px);letter-spacing:-.04em;padding-left:0;line-height:.9}
+.btn{font-weight:500;font-size:11px;letter-spacing:.16em;height:40px;padding:0 22px;background:var(--fg);color:var(--bg)}
+.btn:hover{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
+.reel__frame .btn{background:var(--fg);color:var(--bg)}
+.bar__cta{font-weight:500;letter-spacing:.14em}
+.menu ul a{font-weight:700;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.03em;padding-left:0;text-transform:uppercase}
+.mono span{letter-spacing:.3em}
+.facts b{font-weight:700;letter-spacing:-.03em}
+.about__text{font-weight:400;font-size:clamp(18px,1.7vw,24px);line-height:1.5;letter-spacing:-.01em;max-width:28em}
+.work__title{font-weight:600;font-size:18px;letter-spacing:-.01em}
+.rows__title,.steps h3,.crew h3{font-weight:600}
+.steps__n{font-weight:500;letter-spacing:.1em}
+.quotes p{font-weight:400;letter-spacing:-.01em}
+.panel__title{font-weight:700;letter-spacing:-.02em;font-size:clamp(22px,2.2vw,30px)}
+.cinema__title{font-weight:700;letter-spacing:-.02em}
+.faq summary{font-weight:500}
+.channels{font-weight:500;letter-spacing:-.01em}
+.form.is-done .form__note{font-weight:600;letter-spacing:-.01em}
+@media (max-width:767px){
+  .hero__title{font-size:clamp(44px,15vw,72px);line-height:.9}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}

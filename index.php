@@ -115,8 +115,8 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
 <meta name="twitter:card" content="summary_large_image">
 <?php if ($domain): ?><link rel="canonical" href="<?= e($domain) ?>/"><?php endif; ?>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/forum-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" imagesrcset="<?= e(hero_srcset($slide['wide'], 2400)) ?>" imagesizes="100vw" media="(min-width: 768px), (orientation: landscape)" fetchpriority="high">
 <link rel="preload" as="image" imagesrcset="<?= e(hero_srcset($slide['tall'] ?: $slide['wide'], 1200)) ?>" imagesizes="100vw" media="(max-width: 767px) and (orientation: portrait)" fetchpriority="high">
 <style><?= trim(preg_replace(['~/\*.*?\*/~s', '~\s+~', '~\s*([{};:,>])\s*~'], ['', ' ', '$1'], str_replace('url(../', 'url(assets/', (string)file_get_contents(__DIR__ . '/assets/css/main.css')))) ?></style>
