@@ -4,7 +4,7 @@ DirectoryIndex index.php
 AddDefaultCharset UTF-8
 
 # Закрыть служебное
-<FilesMatch "^(config\.php|config\.sample\.php|.*\.md|.*\.sh)$">
+<FilesMatch "^(config\.php|config\.sample\.php|router\.php|.*\.md|.*\.sh)$">
   Require all denied
 </FilesMatch>
 RedirectMatch 404 ^/(data|lib|tools)(/|$)
