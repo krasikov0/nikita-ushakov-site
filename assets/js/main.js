@@ -248,6 +248,7 @@ function leadText(fd) {
 const CHANNEL = {
   telegram: { name: 'Telegram', field: 'в поле сообщения', url: (t) => tgLink(t) },
   whatsapp: { name: 'WhatsApp', field: 'в поле сообщения', url: (t) => 'https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(t) },
+  instagram: { name: 'Instagram', field: '', url: () => 'https://ig.me/m/' + form.dataset.ig },
   email: { name: 'почта', field: 'в тексте письма', url: (t) => 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent('Съёмка — заявка с сайта') + '&body=' + encodeURIComponent(t) },
 };
 if (form) {
@@ -269,13 +270,14 @@ if (form) {
     fd.set('contact', ch.name);
     const url = ch.url(leadText(fd));
     // открываем сразу в обработчике клика — иначе браузер заблокирует окно
+    if (via === 'instagram' && navigator.clipboard) navigator.clipboard.writeText(leadText(fd)).catch(() => {});
     if (via === 'email') location.href = url;
     else { const win = window.open(url, '_blank', 'noopener'); if (!win) location.href = url; }
     fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, keepalive: true }).catch(() => {});
 
     form.classList.add('is-done');
     note.innerHTML = '';
-    note.append(via === 'email' ? 'Открылось письмо — заявка уже в тексте. Осталось нажать «Отправить».' : `Открылся ${ch.name} — заявка уже ${ch.field}. Осталось нажать «Отправить».`);
+    note.append(via === 'instagram' ? 'Открылся Instagram, текст заявки скопирован: вставьте его в сообщение и нажмите «Отправить».' : via === 'email' ? 'Открылось письмо — заявка уже в тексте. Осталось нажать «Отправить».' : `Открылся ${ch.name} — заявка уже ${ch.field}. Осталось нажать «Отправить».`);
     const again = document.createElement('a');
     again.href = url; again.className = 'form__again';
     if (via !== 'email') { again.target = '_blank'; again.rel = 'noopener'; }

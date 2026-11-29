@@ -71,6 +71,7 @@ function icon(string $n): string {
         'wa' => '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
         'vk' => '<path d="M3 7c.2 5.5 3.2 10 8.5 10h.5v-3.2c1.9.2 3.3 1.6 3.9 3.2H19c-.8-2.6-2.7-4-3.9-4.6 1.2-.7 2.8-2.4 3.2-5.4h-2.6c-.6 2.2-2.2 4-3.7 4.2V7H9.5v7.2C7.9 13.8 6 12 5.9 7z" fill="currentColor"/>',
         'mail' => '<path d="M3.5 6h17v12h-17zM4 6.5l8 6.5 8-6.5" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+        'ig' => '<rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="16.6" cy="7.4" r=".9" fill="currentColor"/>',
         'play' => '<path d="M9.7 7.5v9l7-4.5z" fill="currentColor"/>',
     ];
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' . ($p[$n] ?? '') . '</svg>';
@@ -94,6 +95,8 @@ function tg_link(string $user, string $text = ''): string {
     return 'https://t.me/' . rawurlencode($user) . ($text !== '' ? '?text=' . rawurlencode($text) : '');
 }
 $socials = array_values(array_filter($contact['socials'] ?? [], fn($s) => !empty($s['url'])));
+$ig = '';
+foreach ($socials as $sc) { if (preg_match('~instagram\.com/([A-Za-z0-9._]+)~i', (string)$sc['url'], $mm)) { $ig = $mm[1]; break; } }
 $monogram = '<svg class="mono__mark" viewBox="0 0 44 30" aria-hidden="true"><path pathLength="1" d="M3 27V3l15 24V3M26 3v15a8 8 0 0 0 16 0V3" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>';
 $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; return $f[($m >= 11 && $m <= 14) ? 2 : ($k === 1 ? 0 : ($k >= 2 && $k <= 4 ? 1 : 2))]; };
 ?><!doctype html>
@@ -137,7 +140,6 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
   <div class="bar__right">
     <a class="bar__cta" href="#contact" data-goal="cta_header"><?= e($cta) ?></a>
     <?php if ($tg): ?><a class="ico" href="<?= e(tg_link($tg, $hello)) ?>" target="_blank" rel="noopener" aria-label="Написать в Telegram" data-goal="tg_header"><?= icon('tg') ?></a><?php endif; ?>
-    <button class="ico ico--ring" type="button" data-open="reel" aria-label="Смотреть шоурил" data-goal="reel_header"><?= icon('play') ?></button>
   </div>
 </header>
 
@@ -175,18 +177,14 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
 
   <div class="hero__copy">
     <p class="kicker hero__kicker"><?= e($slide['kicker']) ?></p>
-    <p class="kicker hero__side">Портфолио<br><?= date('Y') ?></p>
     <h1 class="hero__title tex"><?php foreach (preg_split('/\s+/u', trim((string)$slide['title'])) as $wd): ?><span class="w"><?= e($wd) ?></span> <?php endforeach; ?></h1>
     <p class="hero__text"><?= nl($slide['text']) ?></p>
-    <div class="hero__actions"><button class="btn hero__btn" type="button" data-open="reel" data-goal="hero_btn"><?= e($slide['btn']) ?></button><a class="hero__link" href="#works">Смотреть работы</a></div>
+    <div class="hero__actions"><a class="hero__link" href="#works">Смотреть работы</a></div>
   </div>
 
   <div class="hero__foot">
     <span class="hero__city"><?= e($site['city'] ?? '') ?></span>
     <a class="hero__down" href="#about">Листайте вниз</a>
-    <?php if ($socials): ?>
-    <p class="hero__social"><span>Соцсети:</span><?php foreach ($socials as $s): ?><a href="<?= e($s['url']) ?>" target="_blank" rel="noopener" aria-label="<?= e($s['label'] ?? '') ?>"><?= social_icon((string)($s['label'] ?? '')) ?></a><?php endforeach; ?></p>
-    <?php endif; ?>
   </div>
 </section>
 
@@ -345,15 +343,9 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
     <h2 class="title tex"><?= e($contact['title'] ?? '') ?></h2>
     <p class="lead"><?= e($contact['sub'] ?? '') ?></p>
   </header>
-  <ul class="channels">
-    <?php if ($tg): ?><li><a href="<?= e(tg_link($tg, $hello)) ?>" target="_blank" rel="noopener" data-goal="tg_click">Telegram</a></li><?php endif; ?>
-    <?php if ($wa): ?><li><a href="https://wa.me/<?= e($wa) ?>?text=<?= e(rawurlencode($hello)) ?>" target="_blank" rel="noopener" data-goal="wa_click">WhatsApp</a></li><?php endif; ?>
-    <?php if ($email): ?><li><a href="mailto:<?= e($email) ?>?subject=<?= e(rawurlencode('Съёмка — заявка с сайта')) ?>&amp;body=<?= e(rawurlencode($hello)) ?>" data-goal="email_click"><?= e($email) ?></a></li><?php endif; ?>
-    <?php if (!empty($contact['phone'])): ?><li><a href="tel:<?= e(preg_replace('/[^\d+]/', '', $contact['phone'])) ?>" data-goal="phone_click"><?= e($contact['phone']) ?></a></li><?php endif; ?>
-  </ul>
 
-  <form class="form" action="api/lead.php" method="post" novalidate data-tg="<?= e($tg) ?>" data-wa="<?= e($wa) ?>" data-email="<?= e($email) ?>" data-hello="<?= e($helloName) ?>">
-    <p class="form__or">или заполните коротко — заявка сразу встанет в сообщение</p>
+  <form class="form" action="api/lead.php" method="post" novalidate data-tg="<?= e($tg) ?>" data-wa="<?= e($wa) ?>" data-email="<?= e($email) ?>" data-ig="<?= e($ig) ?>" data-hello="<?= e($helloName) ?>">
+    <p class="form__or">Заполните коротко — заявка отправится полуавтоматически</p>
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="t" value="<?= time() ?>">
     <label class="field"><span>Имя</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
@@ -374,6 +366,7 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
       <div class="send__btns">
         <?php if ($tg): ?><button class="btn btn--send" type="submit" name="via" value="telegram"><?= icon('tg') ?>Telegram</button><?php endif; ?>
         <?php if ($wa): ?><button class="btn btn--send" type="submit" name="via" value="whatsapp"><?= icon('wa') ?>WhatsApp</button><?php endif; ?>
+        <?php if ($ig): ?><button class="btn btn--send" type="submit" name="via" value="instagram"><?= icon('ig') ?>Instagram*</button><?php endif; ?>
         <?php if ($email): ?><button class="btn btn--send" type="submit" name="via" value="email"><?= icon('mail') ?>Почта</button><?php endif; ?>
       </div>
     </div>
