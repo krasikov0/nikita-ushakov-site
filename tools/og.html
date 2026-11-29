@@ -1,33 +1,28 @@
 <!doctype html>
-<!-- Карточка превью ссылки 1200×630 → assets/img/og.jpg. Пересобрать: открыть в браузере с окном 1200×630 и сохранить скриншот (или любым headless-рендером). -->
+<!-- Карточка превью ссылки 1200×630 → assets/img/og.jpg. Пересборка: открыть в браузере с окном 1200×630 и сделать скриншот. -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <style>
-  @font-face{font-family:"Forum";src:url(../assets/fonts/forum-latin-400-normal.woff2) format("woff2")}
-  @font-face{font-family:"Jost";font-weight:300 500;src:url(../assets/fonts/jost-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F}
-  @font-face{font-family:"Jost";font-weight:300 500;src:url(../assets/fonts/jost-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
-  html,body{margin:0;width:1200px;height:630px;background:#0b0b0b;overflow:hidden}
-  .card{position:relative;width:1200px;height:630px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ebe6dd;
-    background:url(../uploads/hero-wide-sm.webp) center/cover}
-  .card::before{content:"";position:absolute;inset:0;background:
-    repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),
-    radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 0,rgba(0,0,0,.6) 100%)}
-  .card>*{position:relative}
-  svg{width:62px;height:42px}
-  .kicker{margin-top:44px;font:400 17px/1 "Jost";letter-spacing:.42em;padding-left:.42em}
-  h1{margin:24px 0 0;font:400 66px/1 "Forum";letter-spacing:.42em;padding-left:.42em;text-transform:uppercase}
-  .line{width:56px;height:1px;margin-top:36px;background:rgba(235,230,221,.5)}
-  .sub{margin-top:28px;font:300 19px/1 "Jost";letter-spacing:.08em;color:rgba(235,230,221,.72)}
+  @font-face{font-family:"Onest";font-weight:300 800;src:url(../assets/fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:"Onest";font-weight:300 800;src:url(../assets/fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F}
+  html,body{margin:0;width:1200px;height:630px;background:#000;overflow:hidden}
+  .card{position:relative;width:1200px;height:630px;overflow:hidden;color:#fff;font-family:"Onest",Arial,sans-serif;background:#000}
+  .bg,.cut{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+  .bg{filter:grayscale(1) brightness(.85)}
+  .cut{filter:grayscale(1) brightness(.9)}
+  h1{position:absolute;left:0;right:0;top:222px;margin:0;text-align:center;font-weight:800;font-size:124px;line-height:.9;letter-spacing:-.055em;white-space:nowrap}
+  .k{position:absolute;left:64px;top:150px;font-size:15px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid #fff}
+  .t{position:absolute;right:64px;bottom:56px;font-size:20px;line-height:1.4;text-align:right;color:rgba(255,255,255,.8)}
 </style>
 </head>
 <body>
   <div class="card">
-    <svg viewBox="0 0 44 30"><path d="M3 27V3l15 24V3M26 3v15a8 8 0 0 0 16 0V3" fill="none" stroke="#ebe6dd" stroke-width="1"/></svg>
-    <p class="kicker">видеограф · москва</p>
-    <h1>Nikita Ushakov</h1>
-    <div class="line"></div>
-    <p class="sub">Реклама · клипы · события · документальное кино</p>
+    <img class="bg" src="../uploads/nikita-wide.webp" alt="">
+    <p class="k">оператор/монтажёр • москва</p>
+    <h1>NIKITA USHAKOV</h1>
+    <img class="cut" src="../uploads/nikita-cut-wide.webp" alt="">
+    <p class="t">Снимаю рекламу, клипы и события.<br>Так, чтобы их досматривали до конца.</p>
   </div>
 </body>
 </html>

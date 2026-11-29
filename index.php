@@ -110,7 +110,8 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
 <meta property="og:type" content="website">
 <meta property="og:title" content="<?= e($site['meta_title'] ?? $name) ?>">
 <meta property="og:description" content="<?= e($site['meta_description'] ?? '') ?>">
-<meta property="og:image" content="<?= e(($domain ? $domain . '/' : '') . 'assets/img/og.jpg') ?>">
+<meta property="og:image" content="<?= e(($domain ? $domain . '/' : '') . 'assets/img/og.jpg?v=' . (int)@filemtime(__DIR__ . '/assets/img/og.jpg')) ?>">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="<?= e($nameLatin) ?>">
