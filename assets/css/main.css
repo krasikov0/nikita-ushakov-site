@@ -390,8 +390,8 @@ body{font-weight:400;font-size:15px;letter-spacing:0}
 .hero__kicker{grid-column:1/-1;grid-row:1;align-self:end;justify-self:start;max-width:16em;line-height:1.7;margin-bottom:28px;padding-bottom:12px;border-bottom:1px solid var(--fg);color:var(--fg)}
 .hero__side{grid-column:3;grid-row:3;justify-self:end;align-self:start;margin-top:28px;padding-bottom:12px;border-bottom:1px solid var(--fg);text-align:left;line-height:1.7;color:var(--fg)}
 .hero__title{grid-column:1/-1;grid-row:2;margin:0;font-weight:800;font-size:clamp(52px,10.6vw,190px);line-height:.84;letter-spacing:-.055em;white-space:nowrap}
-.hero__text{grid-column:1/3;grid-row:3;justify-self:start;align-self:start;margin-top:28px;max-width:26em;color:var(--fg-2)}
-.hero__actions{grid-column:1/3;grid-row:3;justify-self:start;align-self:end;display:flex;align-items:center;gap:26px}
+.hero__text{grid-column:2/4;grid-row:3;justify-self:end;align-self:start;margin-top:28px;max-width:22em;text-align:right;color:var(--fg-2)}
+.hero__actions{grid-column:2/4;grid-row:3;justify-self:end;align-self:end;display:flex;align-items:center}
 .hero__btn{margin:0}
 .hero__link{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid var(--fg)}
 .hero__foot{padding-bottom:26px}
@@ -414,8 +414,8 @@ body{font-weight:400;font-size:15px;letter-spacing:0}
   .hero__title{grid-column:1;font-size:clamp(52px,19vw,92px);white-space:normal}
   .hero__kicker{grid-column:1}
   .hero__side{display:none}
-  .hero__text{grid-column:1;grid-row:3}
-  .hero__actions{grid-column:1;grid-row:4;align-self:start;margin-top:28px;flex-wrap:wrap}
+  .hero__text{grid-column:1;grid-row:3;max-width:none}
+  .hero__actions{grid-column:1;grid-row:4;align-self:start;margin-top:24px}
 }
 
 /* Первый экран с фото: фон → имя → Никита поверх имени (как человек на фоне GAZU) */
