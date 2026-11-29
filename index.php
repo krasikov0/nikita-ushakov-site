@@ -80,6 +80,7 @@ function social_icon(string $label): string {
     if (strpos($l, 'telegram') !== false || strpos($l, 'телеграм') !== false) return icon('tg');
     if (strpos($l, 'vk') !== false || strpos($l, 'вк') !== false) return icon('vk');
     if (strpos($l, 'whatsapp') !== false) return icon('wa');
+    if (strpos($l, 'instagram') !== false) return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="16.6" cy="7.4" r=".9" fill="currentColor"/></svg><sup>*</sup>';
     return '<span class="soc-txt">' . e($label) . '</span>';
 }
 
@@ -146,7 +147,7 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
     <li><a href="#reel" data-open="reel">Шоурил</a></li>
     <?php if ($side): ?><li><a href="#projects">Проекты</a></li><?php endif; ?>
     <li><a href="#process">Как работаю</a></li>
-    <?php if (!empty($c['team']['items'])): ?><li><a href="#team">Команда</a></li><?php endif; ?>
+    <?php if (!empty($c['team']['items']) || !empty($c['team']['intro'])): ?><li><a href="#team">Команда</a></li><?php endif; ?>
     <?php if ($reviews): ?><li><a href="#reviews">Отзывы</a></li><?php endif; ?>
     <?php if ($faq): ?><li><a href="#faq">Вопросы</a></li><?php endif; ?>
     <li><a href="#contact">Контакты</a></li>
@@ -202,6 +203,7 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
   <?php if ($logos): ?>
   <ul class="logos" aria-label="Клиенты">
     <?php foreach ($logos as $i => $l): $pid = 'client-' . $i; $lw = $worksById[$l['work_id'] ?? ''] ?? null; ?>
+    <?php if (empty($l['about']) && empty($l['work']) && !$lw): ?><li><?php if (!empty($l['image'])): ?><img src="<?= e($l['image']) ?>" alt="<?= e($l['name'] ?? '') ?>" loading="lazy" decoding="async"><?php else: ?><span class="logos__name"><?= e($l['name'] ?? '') ?></span><?php endif; ?></li><?php continue; endif; ?>
     <li>
       <button type="button" data-panel="<?= $pid ?>" data-goal="client_open" aria-label="<?= e(($l['name'] ?? '') . ' — подробнее') ?>"><?php if (!empty($l['image'])): ?><img src="<?= e($l['image']) ?>" alt="<?= e($l['name'] ?? '') ?>" loading="lazy" decoding="async"><?php else: ?><?= e($l['name'] ?? '') ?><?php endif; ?></button>
       <template id="<?= $pid ?>">
@@ -294,17 +296,17 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
 </section>
 <?php endif; ?>
 
-<?php $team = $c['team'] ?? []; $teamItems = visible($team['items'] ?? []); if ($teamItems): ?>
+<?php $team = $c['team'] ?? []; $teamItems = visible($team['items'] ?? []); if ($teamItems || !empty($team['intro'])): ?>
 <section class="sec team" id="team">
   <header class="head">
     <p class="kicker"><?= e($team['kicker'] ?? '') ?></p>
     <h2 class="title tex"><?= e($team['title'] ?? 'Команда') ?></h2>
     <?php if (!empty($team['intro'])): ?><p class="lead"><?= e($team['intro']) ?></p><?php endif; ?>
   </header>
-  <ul class="crew">
+  <?php if ($teamItems): ?><ul class="crew">
     <?php foreach ($teamItems as $t): ?><li><h3><?= e($t['role'] ?? '') ?></h3><p><?= e($t['text'] ?? '') ?></p></li><?php endforeach; ?>
-  </ul>
-  <?php if (!empty($team['note'])): ?><p class="crew__note"><?= e($team['note']) ?></p><?php endif; ?>
+  </ul><?php endif; ?>
+  <?php if ($teamItems && !empty($team['note'])): ?><p class="crew__note"><?= e($team['note']) ?></p><?php endif; ?>
 </section>
 <?php endif; ?>
 
@@ -316,7 +318,8 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
   </header>
   <ul class="quotes">
     <?php foreach ($reviews as $r): ?>
-    <li><blockquote><p>«<?= e($r['text'] ?? '') ?>»</p><footer><b><?= e($r['author'] ?? '') ?></b><span><?= e($r['role'] ?? '') ?></span></footer></blockquote></li>
+    <li><blockquote><p>«<?= e($r['text'] ?? '') ?>»</p><footer><b><?= e($r['author'] ?? '') ?></b><span><?= e($r['role'] ?? '') ?></span></footer>
+<?php foreach ($socials as $s) { if (stripos((string)($s['label'] ?? '') . ($s['url'] ?? ''), 'instagram') !== false) { echo '<p class="foot__note">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</p>'; break; } } ?></blockquote></li>
     <?php endforeach; ?>
   </ul>
 </section>
@@ -385,6 +388,7 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
   <a href="#top">Наверх</a>
   <span class="foot__right"><a href="privacy.php">Конфиденциальность</a><?php foreach ($socials as $s): ?><a href="<?= e($s['url']) ?>" target="_blank" rel="noopener" aria-label="<?= e($s['label'] ?? '') ?>"><?= social_icon((string)($s['label'] ?? '')) ?></a><?php endforeach; ?></span>
 </footer>
+<?php foreach ($socials as $s) { if (stripos((string)($s['label'] ?? '') . ($s['url'] ?? ''), 'instagram') !== false) { echo '<p class="foot__note">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</p>'; break; } } ?>
 
 <a class="sticky-cta" href="#contact" data-goal="cta_float"><?= e($cta) ?></a>
 
