@@ -163,6 +163,14 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
       <img src="<?= e($slide['wide']) ?>" srcset="<?= e(hero_srcset($slide['wide'], 2400)) ?>" sizes="100vw" alt="<?= e($name . ', ' . ($site['role'] ?? '')) ?>" fetchpriority="high" decoding="async">
     </picture>
   </div>
+  <?php if (!empty($hero['cut_wide'])): ?>
+  <div class="hero__cut" aria-hidden="true">
+    <picture>
+      <?php if (!empty($hero['cut_tall'])): ?><source media="(max-width: 767px) and (orientation: portrait)" srcset="<?= e(hero_srcset($hero['cut_tall'], 1200)) ?>" sizes="100vw"><?php endif; ?>
+      <img src="<?= e($hero['cut_wide']) ?>" srcset="<?= e(hero_srcset($hero['cut_wide'], 2400)) ?>" sizes="100vw" alt="" decoding="async">
+    </picture>
+  </div>
+  <?php endif; ?>
   <?php endif; ?>
 
   <div class="hero__copy">

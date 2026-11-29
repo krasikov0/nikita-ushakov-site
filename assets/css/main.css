@@ -413,6 +413,16 @@ body{font-weight:400;font-size:15px;letter-spacing:0}
   .hero__text{grid-column:1;grid-row:3}
   .hero__actions{grid-column:1;grid-row:4;align-self:start;margin-top:28px;flex-wrap:wrap}
 }
+
+/* Первый экран с фото: фон → имя → Никита поверх имени (как человек на фоне GAZU) */
+.slide{z-index:0}
+.slide img{filter:grayscale(1) contrast(1.05) brightness(.9)}
+.hero__cut{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hero__cut img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.9)}
+.fx .hero__cut img{animation:settle 14s cubic-bezier(.2,.6,.3,1) both}
+.hero__copy{z-index:auto}
+.hero__copy>*{position:relative;z-index:4}
+.hero__copy>.hero__title{z-index:2}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }

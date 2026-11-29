@@ -248,6 +248,8 @@
       section('Фото', 'Чёрно-белые или приглушённые фото смотрятся лучше всего.', fields(state, [
         { k: 'hero.photo_wide', label: 'Горизонтальное (компьютер)', type: 'image', kind: 'hero', hint2: 'От 2400 px по ширине' },
         { k: 'hero.photo_tall', label: 'Вертикальное (телефон)', type: 'image', kind: 'hero', hint2: 'Портрет 3:5 или 9:16' },
+        { k: 'hero.cut_wide', label: 'Вы без фона — горизонтальное', hint: 'PNG с прозрачным фоном, тот же кадр', type: 'image', kind: 'hero', hint2: 'Ставится поверх имени, как в референсе' },
+        { k: 'hero.cut_tall', label: 'Вы без фона — вертикальное', type: 'image', kind: 'hero', hint2: 'PNG с прозрачным фоном, тот же кадр' },
       ])),
       section('Обо мне и цифры', '', fields(state, [{ k: 'about.kicker', label: 'Строка над текстом', placeholder: 'обо мне' }, { k: 'about.text', label: 'Пара предложений о том, как вы работаете', type: 'textarea', rows: 3, wide: true }]),
         listEditor('about.facts', { title: (f) => `${f.value || ''} — ${f.label || ''}`, addLabel: 'Добавить цифру', noHide: true, make: () => ({ value: '', label: '' }), fields: [{ k: 'value', label: 'Цифра' }, { k: 'label', label: 'Подпись' }] })),

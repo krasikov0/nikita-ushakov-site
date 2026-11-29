@@ -48,6 +48,8 @@ function upload_image(array $file, string $kind, string $name = ''): array
     if (!$src) {
         return ['ok' => false, 'error' => 'Не удалось прочитать картинку'];
     }
+    imagealphablending($src, false);
+    imagesavealpha($src, true);
     // Поворот по EXIF (фото с телефона)
     if ($info[2] === IMAGETYPE_JPEG && function_exists('exif_read_data')) {
         $o = (int)(@exif_read_data($file['tmp_name'])['Orientation'] ?? 1);

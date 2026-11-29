@@ -17,9 +17,11 @@
         "kicker": "оператор / монтажёр · москва",
         "title": "Nikita Ushakov",
         "text": "Снимаю рекламу, клипы и события.\nТак, чтобы их досматривали до конца.",
-        "photo_wide": "uploads/hero-wide.webp",
-        "photo_tall": "uploads/hero-tall.webp",
-        "button": "Шоурил"
+        "photo_wide": "uploads/nikita-wide.webp",
+        "photo_tall": "uploads/nikita-tall.webp",
+        "button": "Шоурил",
+        "cut_wide": "uploads/nikita-cut-wide.webp",
+        "cut_tall": "uploads/nikita-cut-tall.webp"
     },
     "about": {
         "kicker": "обо мне",
