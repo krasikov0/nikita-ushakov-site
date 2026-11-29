@@ -432,6 +432,14 @@ body{font-weight:400;font-size:15px;letter-spacing:0}
 .hero__copy{z-index:auto}
 .hero__copy>*{position:relative;z-index:4}
 .hero__copy>.hero__title{z-index:2}
+
+/* Согласие: крупный чекбокс и вся строка нажимается */
+.consent{gap:14px;padding:12px 0;align-items:center;font-size:14px;line-height:1.4}
+.consent input{width:26px;height:26px;margin:0;flex:none;cursor:pointer}
+@media (max-width:767px){
+  .consent{padding:16px 0;font-size:15px}
+  .consent input{width:30px;height:30px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
