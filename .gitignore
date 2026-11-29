@@ -1,0 +1,9 @@
+# секреты и данные с сервера
+/config.php
+data/leads.json
+data/backups/
+data/rate/
+# служебное
+.claude/
+.DS_Store
+референс
