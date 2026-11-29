@@ -183,6 +183,17 @@
                 "image": "",
                 "hidden": false,
                 "video_url": ""
+            },
+            {
+                "id": "s2",
+                "title": "Название второго проекта",
+                "role": "Директор",
+                "scale": "",
+                "year": "",
+                "video_url": "",
+                "text": "Описание и титры проекта.",
+                "image": "",
+                "hidden": false
             }
         ]
     },
