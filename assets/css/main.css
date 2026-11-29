@@ -403,7 +403,11 @@ body{font-weight:400;font-size:15px;letter-spacing:0}
 .mono__mark{display:none}
 .mono span,.is-scrolled .mono span{opacity:1;height:auto;font-size:15px;font-weight:800;letter-spacing:-.02em;padding-left:0;color:#fff}
 .slide img{filter:grayscale(1) contrast(1.05)}
-.team-line{max-width:20em;margin:clamp(80px,9vw,140px) auto 0;padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--line);text-align:center;font-weight:700;font-size:clamp(26px,3.7vw,58px);line-height:1.1;letter-spacing:-.04em;color:var(--fg)}
+.team-line{position:relative;max-width:880px;margin:clamp(80px,9vw,140px) auto 0;padding:clamp(36px,4.5vw,64px) clamp(24px,5vw,72px);border:1px solid rgba(255,255,255,.4)}
+.team-line__tag{position:absolute;top:-8px;left:clamp(20px,3vw,40px);padding:0 14px;background:var(--bg);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase}
+.team-line blockquote{margin:0;position:relative;font-weight:600;font-size:clamp(19px,2.2vw,32px);line-height:1.25;letter-spacing:-.025em;color:var(--fg)}
+.team-line blockquote::before{content:"«";position:absolute;left:-.62em;top:0;font-weight:800;color:var(--fg-3)}
+.team-line blockquote::after{content:"»";margin-left:.1em;font-weight:800;color:var(--fg-3)}
 .grid--side .work__meta{margin-left:0}
 @media (max-width:767px){
   .hero__copy{grid-template-columns:1fr;grid-template-rows:1fr auto auto 1fr;padding:96px var(--g) 80px;text-align:left}

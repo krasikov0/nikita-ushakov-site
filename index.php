@@ -306,7 +306,7 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
     <li><span class="steps__n">0<?= $i + 1 ?></span><h3><?= e($p['title'] ?? '') ?></h3><p class="steps__time"><?= e($p['time'] ?? '') ?></p><p><?= e($p['text'] ?? '') ?></p></li>
     <?php endforeach; ?>
   </ol>
-  <?php if (!empty($c['team']['intro'])): ?><p class="team-line"><?= e($c['team']['intro']) ?></p><?php endif; ?>
+  <?php if (!empty($c['team']['intro'])): ?><figure class="team-line"><span class="team-line__tag">Команда</span><blockquote><?= e($c['team']['intro']) ?></blockquote></figure><?php endif; ?>
 </section>
 <?php endif; ?>
 
