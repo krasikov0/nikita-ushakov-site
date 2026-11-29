@@ -226,10 +226,11 @@
         fields(state, [{ k: 'side.kicker', label: 'Строка над заголовком', placeholder: 'не только камера' }, { k: 'side.intro', label: 'Вступление', type: 'textarea', rows: 2, wide: true }]),
         listEditor('side.items', {
           title: (s) => [s.year, s.title].filter(Boolean).join(' · '), addLabel: 'Добавить проект',
-          make: () => ({ id: uid('s'), title: 'Новый проект', role: '', scale: '', year: '', text: '', image: '', hidden: false }),
+          make: () => ({ id: uid('s'), title: 'Новый проект', role: '', scale: '', year: '', video_url: '', text: '', image: '', hidden: false }),
           fields: [{ k: 'title', label: 'Название' }, { k: 'role', label: 'Роль' }, { k: 'scale', label: 'Масштаб', placeholder: '40 фильмов, 3 дня' }, { k: 'year', label: 'Год' },
-            { k: 'text', label: 'Рассказ о проекте', hint: 'показывается в плашке по клику', type: 'textarea', rows: 4, wide: true },
-            { k: 'image', label: 'Фото в плашке', hint: 'необязательно', type: 'image', kind: 'side', nameFrom: 'title' }],
+            { k: 'video_url', label: 'Ссылка на видео', type: 'video', wide: true },
+            { k: 'text', label: 'О проекте / титры', hint: 'показывается под видео', type: 'textarea', rows: 4, wide: true },
+            { k: 'image', label: 'Обложка', hint: 'кадр 16:9', type: 'image', kind: 'side', nameFrom: 'title' }],
         })),
     ]],
     ['main', 'Главный экран', () => [

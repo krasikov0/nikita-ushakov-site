@@ -147,8 +147,7 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
     <li><a href="#reel" data-open="reel">Шоурил</a></li>
     <?php if ($side): ?><li><a href="#projects">Проекты</a></li><?php endif; ?>
     <li><a href="#process">Как работаю</a></li>
-    <?php if (!empty($c['team']['items']) || !empty($c['team']['intro'])): ?><li><a href="#team">Команда</a></li><?php endif; ?>
-    <?php if ($reviews): ?><li><a href="#reviews">Отзывы</a></li><?php endif; ?>
+        <?php if ($reviews): ?><li><a href="#reviews">Отзывы</a></li><?php endif; ?>
     <?php if ($faq): ?><li><a href="#faq">Вопросы</a></li><?php endif; ?>
     <li><a href="#contact">Контакты</a></li>
   </ul>
@@ -157,18 +156,21 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
 
 <main>
 <section class="hero" id="top">
+  <?php if ($slide['wide'] && strpos($slide['wide'], 'uploads/hero-') !== 0): ?>
   <div class="slide">
     <picture>
       <?php if ($slide['tall']): ?><source media="(max-width: 767px) and (orientation: portrait)" srcset="<?= e(hero_srcset($slide['tall'], 1200)) ?>" sizes="100vw"><?php endif; ?>
       <img src="<?= e($slide['wide']) ?>" srcset="<?= e(hero_srcset($slide['wide'], 2400)) ?>" sizes="100vw" alt="<?= e($name . ', ' . ($site['role'] ?? '')) ?>" fetchpriority="high" decoding="async">
     </picture>
   </div>
+  <?php endif; ?>
 
   <div class="hero__copy">
     <p class="kicker hero__kicker"><?= e($slide['kicker']) ?></p>
+    <p class="kicker hero__side">Портфолио<br><?= date('Y') ?></p>
     <h1 class="hero__title tex"><?php foreach (preg_split('/\s+/u', trim((string)$slide['title'])) as $wd): ?><span class="w"><?= e($wd) ?></span> <?php endforeach; ?></h1>
     <p class="hero__text"><?= nl($slide['text']) ?></p>
-    <button class="btn hero__btn" type="button" data-open="reel" data-goal="hero_btn"><?= e($slide['btn']) ?></button>
+    <div class="hero__actions"><button class="btn hero__btn" type="button" data-open="reel" data-goal="hero_btn"><?= e($slide['btn']) ?></button><a class="hero__link" href="#works">Смотреть работы</a></div>
   </div>
 
   <div class="hero__foot">
@@ -265,20 +267,23 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
     <h2 class="title tex">Проекты</h2>
     <?php if (get($c, 'side.intro')): ?><p class="lead"><?= e(get($c, 'side.intro')) ?></p><?php endif; ?>
   </header>
-  <ul class="rows">
-    <?php foreach ($side as $i => $s): $pid = 'project-' . $i; ?>
-    <li>
-      <button type="button" data-panel="<?= $pid ?>" data-goal="project_open"><span class="rows__year"><?= e($s['year'] ?? '') ?></span><span class="rows__title"><?= e($s['title'] ?? '') ?></span><span class="rows__role"><?= e($s['role'] ?? '') ?></span><span class="rows__scale"><?= e($s['scale'] ?? '') ?></span><span class="rows__more" aria-hidden="true">+</span></button>
-      <template id="<?= $pid ?>">
-        <?php if (!empty($s['image'])): ?><img class="panel__img" src="<?= e(img_variant($s['image'], 800)) ?>" alt=""><?php endif; ?>
-        <p class="kicker"><?= e(implode(' · ', array_filter([mb_strtolower($s['role'] ?? ''), $s['year'] ?? '']))) ?></p>
-        <h3 class="panel__title"><?= e($s['title'] ?? '') ?></h3>
-        <?php if (!empty($s['scale'])): ?><p class="panel__scale"><?= e($s['scale']) ?></p><?php endif; ?>
-        <?php if (!empty($s['text'])): ?><div class="panel__block"><p><?= nl((string)$s['text']) ?></p></div><?php endif; ?>
-      </template>
+  <ol class="grid grid--side">
+    <?php foreach ($side as $i => $s): $cid = 'project-' . ($s['id'] ?? $i); ?>
+    <li class="work">
+      <button class="work__btn" type="button" data-video='<?= e(embed_for($s)) ?>' data-title="<?= e($s['title'] ?? '') ?>" data-case="<?= e($cid) ?>" data-goal="project_open">
+        <span class="work__img"><?php if (!empty($s['image'])): ?><img src="<?= e(img_variant($s['image'], 800)) ?>" srcset="<?= e(hero_srcset($s['image'], 1600)) ?>" sizes="(max-width: 767px) 100vw, 50vw" alt="" loading="lazy" decoding="async"><?php endif; ?></span>
+        <span class="work__line"><span class="work__title"><?= e($s['title'] ?? '') ?></span><span class="work__year"><?= e($s['year'] ?? '') ?></span></span>
+        <span class="work__meta"><?= e(implode(' · ', array_filter([$s['role'] ?? '', $s['scale'] ?? '']))) ?></span>
+      </button>
+      <div class="case" id="<?= e($cid) ?>" hidden>
+        <dl class="case__meta">
+          <?php foreach (['role' => 'Роль', 'year' => 'Год', 'scale' => 'Масштаб'] as $k => $label): if (!empty($s[$k])): ?><div><dt><?= $label ?></dt><dd><?= e($s[$k]) ?></dd></div><?php endif; endforeach; ?>
+        </dl>
+        <div class="case__story"><?php if (!empty($s['text'])): ?><div><h3>О проекте</h3><p><?= nl((string)$s['text']) ?></p></div><?php endif; ?></div>
+      </div>
     </li>
     <?php endforeach; ?>
-  </ul>
+  </ol>
 </section>
 <?php endif; ?>
 
@@ -293,22 +298,10 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
     <li><span class="steps__n">0<?= $i + 1 ?></span><h3><?= e($p['title'] ?? '') ?></h3><p class="steps__time"><?= e($p['time'] ?? '') ?></p><p><?= e($p['text'] ?? '') ?></p></li>
     <?php endforeach; ?>
   </ol>
+  <?php if (!empty($c['team']['intro'])): ?><p class="team-line"><?= e($c['team']['intro']) ?></p><?php endif; ?>
 </section>
 <?php endif; ?>
 
-<?php $team = $c['team'] ?? []; $teamItems = visible($team['items'] ?? []); if ($teamItems || !empty($team['intro'])): ?>
-<section class="sec team" id="team">
-  <header class="head">
-    <p class="kicker"><?= e($team['kicker'] ?? '') ?></p>
-    <h2 class="title tex"><?= e($team['title'] ?? 'Команда') ?></h2>
-    <?php if (!empty($team['intro'])): ?><p class="lead"><?= e($team['intro']) ?></p><?php endif; ?>
-  </header>
-  <?php if ($teamItems): ?><ul class="crew">
-    <?php foreach ($teamItems as $t): ?><li><h3><?= e($t['role'] ?? '') ?></h3><p><?= e($t['text'] ?? '') ?></p></li><?php endforeach; ?>
-  </ul><?php endif; ?>
-  <?php if ($teamItems && !empty($team['note'])): ?><p class="crew__note"><?= e($team['note']) ?></p><?php endif; ?>
-</section>
-<?php endif; ?>
 
 <?php if ($reviews): ?>
 <section class="sec reviews" id="reviews">
