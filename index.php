@@ -319,8 +319,7 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
   </header>
   <ul class="quotes">
     <?php foreach ($reviews as $r): ?>
-    <li><blockquote><p>«<?= e($r['text'] ?? '') ?>»</p><footer><b><?= e($r['author'] ?? '') ?></b><span><?= e($r['role'] ?? '') ?></span></footer>
-<?php foreach ($socials as $s) { if (stripos((string)($s['label'] ?? '') . ($s['url'] ?? ''), 'instagram') !== false) { echo '<p class="foot__note">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</p>'; break; } } ?></blockquote></li>
+    <li><blockquote><p>«<?= e($r['text'] ?? '') ?>»</p><footer><b><?= e($r['author'] ?? '') ?></b><span><?= e($r['role'] ?? '') ?></span></footer></blockquote></li>
     <?php endforeach; ?>
   </ul>
 </section>
@@ -387,7 +386,7 @@ $plural = function (int $n, array $f): string { $m = $n % 100; $k = $n % 10; ret
 <footer class="foot">
   <span>© <?= date('Y') ?> <?= e($nameLatin) ?></span>
   <a href="#top">Наверх</a>
-  <span class="foot__right"><a href="privacy.php">Конфиденциальность</a><?php foreach ($socials as $s): ?><a href="<?= e($s['url']) ?>" target="_blank" rel="noopener" aria-label="<?= e($s['label'] ?? '') ?>"><?= social_icon((string)($s['label'] ?? '')) ?></a><?php endforeach; ?></span>
+  <span class="foot__right"><a href="privacy.php">Конфиденциальность</a><?php foreach ($socials as $s): $isIg = stripos((string)($s['label'] ?? '') . ($s['url'] ?? ''), 'instagram') !== false; ?><a class="foot__soc" href="<?= e($s['url']) ?>" target="_blank" rel="noopener"><?= e($s['label'] ?? '') ?><?= $isIg ? '*' : '' ?></a><?php endforeach; ?></span>
 </footer>
 <?php foreach ($socials as $s) { if (stripos((string)($s['label'] ?? '') . ($s['url'] ?? ''), 'instagram') !== false) { echo '<p class="foot__note">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</p>'; break; } } ?>
 

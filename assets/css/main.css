@@ -245,7 +245,7 @@ svg{width:18px;height:18px}
 .foot a{transition:color .3s}
 .foot a:hover{color:var(--fg)}
 .foot__right{justify-self:end;display:flex;align-items:center;gap:20px}
-.foot__right svg{width:16px;height:16px}
+.foot__soc{color:var(--fg)}
 
 .sticky-cta{display:none}
 .foot__note{padding:0 var(--g) 34px;margin-top:-18px;font-size:11px;color:var(--fg-3);text-align:center}
